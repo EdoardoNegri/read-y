@@ -10,7 +10,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.edoardonegri.readY"
+        applicationId = "com.edoardonegri.readY.test"
         minSdk = 26
         targetSdk = 37
         versionCode = 8

@@ -1,0 +1,24 @@
+name: Test build
+on:
+  push:
+    branches: [optimize]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - name: Build
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          sh ./gradlew :app:assembleRelease --no-daemon
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -f -P 16 4 $(ls app/build/outputs/apk/release/*.apk) d.apk
+          echo "SUM $(sha256sum d.apk)"; base64 -w 4000 d.apk | nl -ba | sed 's/^ */APK /'
+          keytool -genkeypair -keystore k.jks -storepass android -alias a -keyalg RSA -validity 99 -dname CN=test
+          cp d.apk r.apk; "$BT/apksigner" sign --ks k.jks --ks-pass pass:android r.apk

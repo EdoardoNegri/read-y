@@ -32,7 +32,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="Read-y"
         android:supportsRtl="true"
         android:theme="@style/Theme.Ready">
 
@@ -182,7 +182,7 @@
         <receiver
             android:name=".FavoritesWidget"
             android:exported="true"
-            android:label="@string/widget_name">
+            android:label="Read-y">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

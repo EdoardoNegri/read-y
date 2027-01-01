@@ -61,7 +61,7 @@ object Store {
     private const val AUTHORITY = "com.android.externalstorage.documents"
     private const val TREE = "tree"
     private const val ROOT = "root"
-    const val FOLDER = "Read_y"
+    const val FOLDER = "Read_y_test"
 
     /** The application, which lives as long as the app does: keeping it is no leak. */
     lateinit var app: Application
@@ -90,7 +90,7 @@ object Store {
         } catch (e: Exception) {
             // The phone's own storage is still looked in.
         }
-        return volumes.flatMap { listOf(File(File(it, Environment.DIRECTORY_DOCUMENTS), FOLDER), File(it, "Read-y")) }
+        return volumes.flatMap { listOf(File(File(it, Environment.DIRECTORY_DOCUMENTS), FOLDER), File(it, "Read-y-test")) }
     }
 
     /** A library folder that is already on the phone, if there is one. */
@@ -191,7 +191,7 @@ object Store {
      */
     fun grant(uri: Uri): File? {
         if (uri.authority != AUTHORITY) return null
-        val old = prefs().getString(ROOT, null)?.let(::File) ?: File(storage(), "Read-y")
+        val old = prefs().getString(ROOT, null)?.let(::File) ?: File(storage(), "Read-y-test")
         val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         try {
             app.contentResolver.takePersistableUriPermission(uri, flags)
