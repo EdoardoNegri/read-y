@@ -26,6 +26,9 @@ jobs:
         with: { name: apk, path: r.apk }
   test:
     needs: build
+    strategy:
+      fail-fast: false
+      matrix: { n: [1, 2] }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -42,5 +45,6 @@ jobs:
           api-level: 34
           target: google_apis
           arch: x86_64
-          disable-animations: true
+          profile: pixel_6
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash .github/smoke.sh
