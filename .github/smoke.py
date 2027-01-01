@@ -34,14 +34,13 @@ def tapx(*w):
 def start():
     print('CHECK',sh(f'am start -W -n {P}/io.github.edoardonegri.ready.MainActivity').replace('\n',' | ')); time.sleep(12)
 def grant():
-    tap('Choose the Read_y'); tap('use this folder'); tapx('allow','allow access'); time.sleep(6)
+    tap('Choose the Read_y'); tap('use this folder'); tapx('allow','allow access'); time.sleep(6); sh('input tap 151 2184'); time.sleep(4)
 def backup(): return sh('cat /sdcard/Documents/Read_y/.backup.json')
 open('b.txt','w').write('\n\n'.join(f'Paragraph {i}. '+'The quick brown fox jumps over the lazy dog. '*12 for i in range(400)))
 adb('root'); time.sleep(4); adb('wait-for-device'); sh('settings put global hide_error_dialogs 1'); time.sleep(50)
 sh('mkdir -p /sdcard/Documents/Read_y'); adb('push','b.txt','/sdcard/Documents/Read_y/Foxes.txt')
 print('CHECK install old',adb('install','old.apk')); sh('logcat -b crash -c')
 start(); shot('a1'); grant(); shot('a2')
-for _ in range(3): tapx('skip','got it','not now','close','done','skip the tour','no thanks')
 if not tap('Foxes'): sh('input tap 200 700'); time.sleep(5)
 time.sleep(5); shot('a3')
 for _ in range(25): sh('input swipe 950 1200 150 1200 120'); time.sleep(.7)
