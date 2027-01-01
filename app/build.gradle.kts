@@ -10,11 +10,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.edoardonegri.readY"
+        applicationId = "com.edoardonegri.readY.test"
         minSdk = 26
         targetSdk = 37
         versionCode = 8
-        versionName = "1.0"
+        versionName = "1.0-test"
     }
 
     // The app has English text only: the translations the libraries bring along are left out.
